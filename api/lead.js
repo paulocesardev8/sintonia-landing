@@ -9,7 +9,8 @@
 //
 // Contrato JSON POST:
 //   {
-//     service: "aula_grupo" | "aula_particular" | "consultoria",
+//     service: "aula_97" | "mentoria" | "gestao"            (site Brasil)
+//            | "aula_grupo" | "aula_particular" | "consultoria" (página /contractors)
 //     nome: string,
 //     whatsapp: string,        // pode vir com máscara — a gente normaliza
 //     email: string,
@@ -17,6 +18,8 @@
 //     empresa: string,
 //     faturamento: string,     // uma das opções do select
 //     objetivo: string,        // texto livre
+//     anuncia?: string,        // já anuncia? (aula_97 / mentoria)
+//     verba?: string,          // verba mensal de anúncio (gestao)
 //     utm?: { source, medium, campaign, term, content },
 //     fbclid?: string,
 //     gclid?: string,
@@ -26,9 +29,22 @@
 const WHATS_NUMBER = '5519987358774';
 
 const SERVICE_LABELS = {
+  aula_97:         { titulo: 'Aula Individual R$ 97', icone: '🎯', wa_ctx: 'a aula individual de R$ 97' },
+  mentoria:        { titulo: 'Mentoria 90 dias',      icone: '🎓', wa_ctx: 'a mentoria de 90 dias' },
+  gestao:          { titulo: 'Gestão de Tráfego',     icone: '📈', wa_ctx: 'a gestão de tráfego' },
   aula_grupo:      { titulo: 'Aula em Grupo',       icone: '👥', wa_ctx: 'a Aula em Grupo (lista de espera)' },
   aula_particular: { titulo: 'Aula Particular 1:1', icone: '🎓', wa_ctx: 'a Aula Particular 1:1' },
   consultoria:     { titulo: 'Consultoria Avulsa',  icone: '🧠', wa_ctx: 'a consultoria avulsa por hora' },
+};
+
+// Campos obrigatórios além de nome e WhatsApp, por serviço
+const REQUIRED = {
+  aula_97:         ['empresa', 'anuncia'],
+  mentoria:        ['email', 'empresa', 'anuncia', 'objetivo'],
+  gestao:          ['email', 'cidade', 'empresa', 'faturamento', 'verba'],
+  aula_grupo:      ['email', 'cidade', 'empresa', 'faturamento', 'objetivo'],
+  aula_particular: ['email', 'cidade', 'empresa', 'faturamento', 'objetivo'],
+  consultoria:     ['email', 'objetivo'],
 };
 
 // Normaliza WhatsApp pra E.164. Sem código de país: 10 dígitos = EUA; 11 dígitos = EUA ou Brasil
@@ -72,6 +88,7 @@ module.exports = async function handler(req, res) {
 
   const {
     service, nome, whatsapp, email, cidade, empresa, faturamento, objetivo,
+    anuncia = '', verba = '',
     utm = {}, fbclid = '', gclid = '', referrer = ''
   } = body;
 
@@ -81,16 +98,12 @@ module.exports = async function handler(req, res) {
   if (!nome || String(nome).trim().length < 2)       errors.push('nome obrigatório');
   const whats = normalizeWhats(whatsapp);
   if (!whats || whats.length < 12)    errors.push('whatsapp inválido');
-  if (!isEmail(email))                errors.push('email inválido');
-  // cidade / empresa / faturamento / objetivo: obrigatórios para os pacotes,
-  // opcionais na consultoria pontual (formato mais leve)
-  const isConsultoria = service === 'consultoria';
-  if (!isConsultoria) {
-    if (!cidade)      errors.push('cidade obrigatória');
-    if (!empresa)     errors.push('empresa obrigatória');
-    if (!faturamento) errors.push('faturamento obrigatório');
-    if (!objetivo)    errors.push('objetivo obrigatório');
-  }
+  const reqFields = REQUIRED[service] || [];
+  const vals = { email, cidade, empresa, faturamento, objetivo, anuncia, verba };
+  if ((reqFields.includes('email') || email) && !isEmail(email)) errors.push('email inválido');
+  reqFields.filter((k) => k !== 'email').forEach((k) => {
+    if (!vals[k] || !String(vals[k]).trim()) errors.push(k + ' obrigatório');
+  });
   if (errors.length) return res.status(400).json({ error: 'validation_failed', errors });
 
   const svc = SERVICE_LABELS[service];
@@ -111,10 +124,12 @@ module.exports = async function handler(req, res) {
     ``,
     `**Nome:** ${esc(nome)}`,
     `**WhatsApp:** ${whats}`,
-    `**E-mail:** ${esc(email)}`,
+    email ? `**E-mail:** ${esc(email)}` : null,
     cidade      ? `**Cidade/UF:** ${esc(cidade)}`             : null,
     empresa     ? `**Empresa/Segmento:** ${esc(empresa)}`     : null,
     faturamento ? `**Faturamento mensal:** ${esc(faturamento)}` : null,
+    anuncia     ? `**Já anuncia?** ${esc(anuncia)}`           : null,
+    verba       ? `**Verba de anúncio/mês:** ${esc(verba)}`    : null,
     ``,
     objetivo ? `### 🎯 Objetivo / momento\n${esc(objetivo)}\n` : null,
     `---`,
@@ -157,12 +172,13 @@ module.exports = async function handler(req, res) {
     `Oi Paulo, preenchi o formulário sobre ${svc.wa_ctx}.`,
     ``,
     `*Nome:* ${nome}`,
-    `*E-mail:* ${email}`,
-    `*WhatsApp:* ${whats}`,
   ];
+  if (email)       waLines.push(`*E-mail:* ${email}`);
   if (cidade)      waLines.push(`*Cidade/UF:* ${cidade}`);
   if (empresa)     waLines.push(`*Empresa/Segmento:* ${empresa}`);
   if (faturamento) waLines.push(`*Faturamento mensal:* ${faturamento}`);
+  if (anuncia)     waLines.push(`*Já anuncio?* ${anuncia}`);
+  if (verba)       waLines.push(`*Verba de anúncio/mês:* ${verba}`);
   if (objetivo)    waLines.push(``, `*Objetivo:* ${objetivo}`);
 
   const waMessage = waLines.join('\n');

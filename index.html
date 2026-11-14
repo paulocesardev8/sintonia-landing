@@ -3075,10 +3075,10 @@
               <span class="price-amount-main">A partir de R$ 1.500/mês</span>
               <span class="price-amount-sub">Mínimo de investimento em mídia: R$ 1.500/mês</span>
             </div>
-            <a class="btn btn-secondary btn-block" href="#contato" data-whats-msg="Oi Paulo, vim pelo seu site. Quero conversar sobre gestão de tráfego pro meu negócio." aria-label="Quero diagnóstico gratuito — abre WhatsApp com mensagem sobre gestão de tráfego">
+            <button type="button" class="btn btn-secondary btn-block" data-open-modal="gestao" aria-label="Quero diagnóstico gratuito — abre formulário">
               Quero diagnóstico gratuito
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-            </a>
+            </button>
           </article>
 
           <!-- Card 2 (featured) -->
@@ -3100,10 +3100,10 @@
               <span class="price-amount-main">R$ 97</span>
               <span class="price-amount-sub">Pagamento via Pix · horário combinado no WhatsApp</span>
             </div>
-            <a class="btn btn-primary btn-block" href="#contato" data-whats-msg="Oi Paulo, vim pelo seu site. Quero marcar a aula individual de R$ 97." aria-label="Quero marcar minha aula — abre WhatsApp">
+            <button type="button" class="btn btn-primary btn-block" data-open-modal="aula_97" aria-label="Quero marcar minha aula — abre formulário">
               Quero marcar minha aula
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-            </a>
+            </button>
           </article>
 
           <!-- Card 3 -->
@@ -3125,10 +3125,10 @@
               <span class="price-amount-main">R$ 497/mês</span>
               <span class="price-amount-sub">Ciclo de 3 meses</span>
             </div>
-            <a class="btn btn-secondary btn-block" href="#contato" data-whats-msg="Oi Paulo, vim pelo seu site. Quero saber da mentoria de 90 dias." aria-label="Quero saber da mentoria — abre WhatsApp">
+            <button type="button" class="btn btn-secondary btn-block" data-open-modal="mentoria" aria-label="Quero saber da mentoria — abre formulário">
               Quero saber da mentoria
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-            </a>
+            </button>
           </article>
         </div>
 
@@ -3440,50 +3440,154 @@
   </div>
 
   <!-- ============================================================
-       MODAIS DE QUALIFICAÇÃO (Grupo · Particular · Consultoria)
+       MODAIS DE QUALIFICAÇÃO (Aula R$ 97 · Mentoria · Gestão)
+       Enviam pra /api/lead (card no Trello) e abrem o WhatsApp com as respostas.
        ============================================================ -->
 
-  <!-- Modal 1 · Aula em Grupo -->
-  <div class="lead-modal" id="modal-aula_grupo" role="dialog" aria-modal="true" aria-labelledby="modal-grupo-title" hidden>
+  <!-- Modal · aula_97 -->
+  <div class="lead-modal" id="modal-aula_97" role="dialog" aria-modal="true" aria-labelledby="modal-aula_97-title" hidden>
     <div class="lead-modal-backdrop" data-close></div>
     <div class="lead-modal-card">
       <button type="button" class="lead-modal-close" data-close aria-label="Fechar formulário">×</button>
-      <span class="lead-modal-tag">👥 Lista de espera</span>
-      <h2 class="lead-modal-title" id="modal-grupo-title">Aula em Grupo — próxima turma</h2>
-      <p class="lead-modal-sub">A turma é fechada com no máximo 10 alunos. Preencha rápido pra eu entender seu momento antes da nossa conversa no WhatsApp.</p>
+      <span class="lead-modal-tag">🎯 Aula individual · R$ 97</span>
+      <h2 class="lead-modal-title" id="modal-aula_97-title">Aula individual — vamos marcar a sua</h2>
+      <p class="lead-modal-sub">4 perguntas rápidas pra eu chegar na sua aula já sabendo o seu caso. Depois a gente combina o horário no WhatsApp.</p>
 
-      <form class="lead-form" data-service="aula_grupo" novalidate>
+      <form class="lead-form" data-service="aula_97" novalidate>
         <div class="lead-field">
-          <label for="grupo-nome">Nome completo <span class="req">*</span></label>
-          <input id="grupo-nome" name="nome" type="text" autocomplete="name" required minlength="2" placeholder="Como você se chama" />
+          <label for="a97-nome">Seu nome <span class="req">*</span></label>
+          <input id="a97-nome" name="nome" type="text" required placeholder="Como você se chama" autocomplete="name" minlength="2" />
         </div>
-
         <div class="lead-form-row">
           <div class="lead-field">
-            <label for="grupo-whatsapp">WhatsApp <span class="req">*</span></label>
-            <input id="grupo-whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" required placeholder="(00) 00000-0000" />
+            <label for="a97-whatsapp">WhatsApp <span class="req">*</span></label>
+            <input id="a97-whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" required placeholder="(00) 00000-0000" />
           </div>
           <div class="lead-field">
-            <label for="grupo-email">E-mail <span class="req">*</span></label>
-            <input id="grupo-email" name="email" type="email" autocomplete="email" required placeholder="voce@email.com" />
+            <label for="a97-email">E-mail <span style="opacity:.6">(opcional)</span></label>
+            <input id="a97-email" name="email" type="email" autocomplete="email" placeholder="voce@email.com" />
           </div>
         </div>
+        <div class="lead-field">
+          <label for="a97-empresa">O que você vende? <span class="req">*</span></label>
+          <input id="a97-empresa" name="empresa" type="text" required placeholder="Ex.: padaria, roupa infantil, curso de xadrez" />
+        </div>
+        <div class="lead-field">
+          <label for="a97-anuncia">Você já anuncia no Instagram ou no Facebook? <span class="req">*</span></label>
+          <select id="a97-anuncia" name="anuncia" required>
+            <option value="" disabled selected>Selecione</option>
+            <option value="Nunca anunciei">Nunca anunciei</option>
+            <option value="Já anuncio, mas sem resultado">Já anuncio, mas sem resultado</option>
+            <option value="Já anuncio e quero melhorar">Já anuncio e quero melhorar</option>
+          </select>
+        </div>
+        <div class="lead-field">
+          <label for="a97-objetivo">Qual a sua maior dificuldade hoje? <span style="opacity:.6">(opcional)</span></label>
+          <textarea id="a97-objetivo" name="objetivo" rows="3" placeholder="Ex.: gasto com anúncio e não chega mensagem"></textarea>
+        </div>
 
+        <div class="lead-form-status" data-status role="alert"></div>
+
+        <button type="submit" class="lead-modal-submit">
+          <span data-label>Enviar e ir para o WhatsApp</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.247-.694.247-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 22h-.004a9.87 9.87 0 0 1-5.031-1.378l-3.741.982.998-3.648a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 5.454.003 9.891 4.437 9.893 9.884-.003 5.45-4.437 9.884-9.888 9.884Z"/></svg>
+        </button>
+        <p class="lead-modal-note">Sem spam. Seus dados são usados só pra preparar a nossa conversa no WhatsApp.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal · mentoria -->
+  <div class="lead-modal" id="modal-mentoria" role="dialog" aria-modal="true" aria-labelledby="modal-mentoria-title" hidden>
+    <div class="lead-modal-backdrop" data-close></div>
+    <div class="lead-modal-card">
+      <button type="button" class="lead-modal-close" data-close aria-label="Fechar formulário">×</button>
+      <span class="lead-modal-tag">🎓 Mentoria · 90 dias</span>
+      <h2 class="lead-modal-title" id="modal-mentoria-title">Mentoria de 90 dias — vamos entender o seu momento</h2>
+      <p class="lead-modal-sub">A mentoria é 1 aula por semana, durante 3 meses, na sua conta. Preciso entender onde você está pra montar o plano.</p>
+
+      <form class="lead-form" data-service="mentoria" novalidate>
+        <div class="lead-field">
+          <label for="men-nome">Seu nome <span class="req">*</span></label>
+          <input id="men-nome" name="nome" type="text" required placeholder="Como você se chama" autocomplete="name" minlength="2" />
+        </div>
         <div class="lead-form-row">
           <div class="lead-field">
-            <label for="grupo-cidade">Cidade / UF <span class="req">*</span></label>
-            <input id="grupo-cidade" name="cidade" type="text" required placeholder="Ex: São Paulo / SP" />
+            <label for="men-whatsapp">WhatsApp <span class="req">*</span></label>
+            <input id="men-whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" required placeholder="(00) 00000-0000" />
           </div>
           <div class="lead-field">
-            <label for="grupo-empresa">Empresa ou segmento <span class="req">*</span></label>
-            <input id="grupo-empresa" name="empresa" type="text" required placeholder="Ex: Clínica odontológica" />
+            <label for="men-email">E-mail <span class="req">*</span></label>
+            <input id="men-email" name="email" type="email" autocomplete="email" required placeholder="voce@email.com" />
           </div>
         </div>
-
         <div class="lead-field">
-          <label for="grupo-faturamento">Faturamento mensal atual do negócio <span class="req">*</span></label>
-          <select id="grupo-faturamento" name="faturamento" required>
-            <option value="" disabled selected>Selecione uma faixa</option>
+          <label for="men-empresa">O que você vende? <span class="req">*</span></label>
+          <input id="men-empresa" name="empresa" type="text" required placeholder="Ex.: clínica, loja de roupa, infoproduto" />
+        </div>
+        <div class="lead-field">
+          <label for="men-anuncia">Você já anuncia no Instagram ou no Facebook? <span class="req">*</span></label>
+          <select id="men-anuncia" name="anuncia" required>
+            <option value="" disabled selected>Selecione</option>
+            <option value="Nunca anunciei">Nunca anunciei</option>
+            <option value="Já anuncio, mas sem resultado">Já anuncio, mas sem resultado</option>
+            <option value="Já anuncio e quero melhorar">Já anuncio e quero melhorar</option>
+          </select>
+        </div>
+        <div class="lead-field">
+          <label for="men-objetivo">O que você quer conseguir em 90 dias? <span class="req">*</span></label>
+          <textarea id="men-objetivo" name="objetivo" required rows="3" placeholder="Ex.: rodar a minha própria campanha e ter 10 pedidos por dia pelo WhatsApp" minlength="10"></textarea>
+        </div>
+
+        <div class="lead-form-status" data-status role="alert"></div>
+
+        <button type="submit" class="lead-modal-submit">
+          <span data-label>Enviar e ir para o WhatsApp</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.247-.694.247-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 22h-.004a9.87 9.87 0 0 1-5.031-1.378l-3.741.982.998-3.648a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 5.454.003 9.891 4.437 9.893 9.884-.003 5.45-4.437 9.884-9.888 9.884Z"/></svg>
+        </button>
+        <p class="lead-modal-note">Sem spam. Seus dados são usados só pra preparar a nossa conversa no WhatsApp.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal · gestao -->
+  <div class="lead-modal" id="modal-gestao" role="dialog" aria-modal="true" aria-labelledby="modal-gestao-title" hidden>
+    <div class="lead-modal-backdrop" data-close></div>
+    <div class="lead-modal-card">
+      <button type="button" class="lead-modal-close" data-close aria-label="Fechar formulário">×</button>
+      <span class="lead-modal-tag">📈 Gestão de tráfego</span>
+      <h2 class="lead-modal-title" id="modal-gestao-title">Gestão de tráfego — diagnóstico gratuito</h2>
+      <p class="lead-modal-sub">Antes da conversa, preciso entender o tamanho da operação. A gestão começa em R$ 1.500/mês, com verba de anúncio a partir de R$ 1.500/mês.</p>
+
+      <form class="lead-form" data-service="gestao" novalidate>
+        <div class="lead-field">
+          <label for="ges-nome">Seu nome <span class="req">*</span></label>
+          <input id="ges-nome" name="nome" type="text" required placeholder="Como você se chama" autocomplete="name" minlength="2" />
+        </div>
+        <div class="lead-form-row">
+          <div class="lead-field">
+            <label for="ges-whatsapp">WhatsApp <span class="req">*</span></label>
+            <input id="ges-whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" required placeholder="(00) 00000-0000" />
+          </div>
+          <div class="lead-field">
+            <label for="ges-email">E-mail <span class="req">*</span></label>
+            <input id="ges-email" name="email" type="email" autocomplete="email" required placeholder="voce@email.com" />
+          </div>
+        </div>
+        <div class="lead-form-row">
+  <div class="lead-field">
+          <label for="ges-cidade">Cidade / UF <span class="req">*</span></label>
+          <input id="ges-cidade" name="cidade" type="text" required placeholder="Ex.: Campinas / SP" />
+        </div>
+  <div class="lead-field">
+          <label for="ges-empresa">Empresa ou segmento <span class="req">*</span></label>
+          <input id="ges-empresa" name="empresa" type="text" required placeholder="Ex.: loja de pisos" />
+        </div>
+        </div>
+        <div class="lead-field">
+          <label for="ges-faturamento">Faturamento mensal do negócio <span class="req">*</span></label>
+          <select id="ges-faturamento" name="faturamento" required>
+            <option value="" disabled selected>Selecione</option>
             <option value="Menos de R$ 10 mil">Menos de R$ 10 mil</option>
             <option value="R$ 10 - 50 mil">R$ 10 - 50 mil</option>
             <option value="R$ 50 - 200 mil">R$ 50 - 200 mil</option>
@@ -3491,75 +3595,19 @@
             <option value="Ainda não faturo / negócio novo">Ainda não faturo / negócio novo</option>
           </select>
         </div>
-
         <div class="lead-field">
-          <label for="grupo-objetivo">Por que quer entrar na turma? <span class="req">*</span></label>
-          <textarea id="grupo-objetivo" name="objetivo" required minlength="10" rows="3" placeholder="Ex: quero aprender a rodar minha própria mídia pra clínica sem depender de agência"></textarea>
-        </div>
-
-        <div class="lead-form-status" data-status role="alert"></div>
-
-        <button type="submit" class="lead-modal-submit">
-          <span data-label>Enviar e ir para o WhatsApp</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.247-.694.247-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 22h-.004a9.87 9.87 0 0 1-5.031-1.378l-3.741.982.998-3.648a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 5.454.003 9.891 4.437 9.893 9.884-.003 5.45-4.437 9.884-9.888 9.884Z"/></svg>
-        </button>
-        <p class="lead-modal-note">Sem spam. Seus dados são usados só pra entender seu momento e responder no WhatsApp.</p>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal 2 · Aula Particular -->
-  <div class="lead-modal" id="modal-aula_particular" role="dialog" aria-modal="true" aria-labelledby="modal-particular-title" hidden>
-    <div class="lead-modal-backdrop" data-close></div>
-    <div class="lead-modal-card">
-      <button type="button" class="lead-modal-close" data-close aria-label="Fechar formulário">×</button>
-      <span class="lead-modal-tag">🎓 Mentoria 1:1</span>
-      <h2 class="lead-modal-title" id="modal-particular-title">Aula Particular — vamos entender seu momento</h2>
-      <p class="lead-modal-sub">Mentoria 1:1 exige compromisso mútuo. Preciso entender sua realidade antes de propor um plano. Depois disso a gente conversa no WhatsApp.</p>
-
-      <form class="lead-form" data-service="aula_particular" novalidate>
-        <div class="lead-field">
-          <label for="part-nome">Nome completo <span class="req">*</span></label>
-          <input id="part-nome" name="nome" type="text" autocomplete="name" required minlength="2" placeholder="Como você se chama" />
-        </div>
-
-        <div class="lead-form-row">
-          <div class="lead-field">
-            <label for="part-whatsapp">WhatsApp <span class="req">*</span></label>
-            <input id="part-whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" required placeholder="(00) 00000-0000" />
-          </div>
-          <div class="lead-field">
-            <label for="part-email">E-mail <span class="req">*</span></label>
-            <input id="part-email" name="email" type="email" autocomplete="email" required placeholder="voce@email.com" />
-          </div>
-        </div>
-
-        <div class="lead-form-row">
-          <div class="lead-field">
-            <label for="part-cidade">Cidade / UF <span class="req">*</span></label>
-            <input id="part-cidade" name="cidade" type="text" required placeholder="Ex: São Paulo / SP" />
-          </div>
-          <div class="lead-field">
-            <label for="part-empresa">Empresa ou segmento <span class="req">*</span></label>
-            <input id="part-empresa" name="empresa" type="text" required placeholder="Ex: E-commerce de suplementos" />
-          </div>
-        </div>
-
-        <div class="lead-field">
-          <label for="part-faturamento">Faturamento mensal atual do negócio <span class="req">*</span></label>
-          <select id="part-faturamento" name="faturamento" required>
-            <option value="" disabled selected>Selecione uma faixa</option>
-            <option value="Menos de R$ 10 mil">Menos de R$ 10 mil</option>
-            <option value="R$ 10 - 50 mil">R$ 10 - 50 mil</option>
-            <option value="R$ 50 - 200 mil">R$ 50 - 200 mil</option>
-            <option value="Mais de R$ 200 mil">Mais de R$ 200 mil</option>
-            <option value="Ainda não faturo / negócio novo">Ainda não faturo / negócio novo</option>
+          <label for="ges-verba">Quanto pode investir em anúncio por mês? <span class="req">*</span></label>
+          <select id="ges-verba" name="verba" required>
+            <option value="" disabled selected>Selecione</option>
+            <option value="Menos de R$ 1.500">Menos de R$ 1.500</option>
+            <option value="R$ 1.500 - 3.000">R$ 1.500 - 3.000</option>
+            <option value="R$ 3.000 - 10.000">R$ 3.000 - 10.000</option>
+            <option value="Mais de R$ 10.000">Mais de R$ 10.000</option>
           </select>
         </div>
-
         <div class="lead-field">
-          <label for="part-objetivo">Qual seu objetivo com a mentoria 1:1? <span class="req">*</span></label>
-          <textarea id="part-objetivo" name="objetivo" required minlength="10" rows="3" placeholder="Ex: quero aprender do zero rodar minha própria mídia com método"></textarea>
+          <label for="ges-objetivo">O que você espera da gestão? <span style="opacity:.6">(opcional)</span></label>
+          <textarea id="ges-objetivo" name="objetivo" rows="3" placeholder="Ex.: mais pedidos no WhatsApp da loja"></textarea>
         </div>
 
         <div class="lead-form-status" data-status role="alert"></div>
@@ -3568,49 +3616,7 @@
           <span data-label>Enviar e ir para o WhatsApp</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.247-.694.247-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 22h-.004a9.87 9.87 0 0 1-5.031-1.378l-3.741.982.998-3.648a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 5.454.003 9.891 4.437 9.893 9.884-.003 5.45-4.437 9.884-9.888 9.884Z"/></svg>
         </button>
-        <p class="lead-modal-note">Sem spam. Seus dados são usados só pra entender seu momento e responder no WhatsApp.</p>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal 3 · Consultoria avulsa (formato mais leve) -->
-  <div class="lead-modal" id="modal-consultoria" role="dialog" aria-modal="true" aria-labelledby="modal-consult-title" hidden>
-    <div class="lead-modal-backdrop" data-close></div>
-    <div class="lead-modal-card">
-      <button type="button" class="lead-modal-close" data-close aria-label="Fechar formulário">×</button>
-      <span class="lead-modal-tag">🧠 Consultoria · R$ 397/hora</span>
-      <h2 class="lead-modal-title" id="modal-consult-title">Consultoria avulsa — 1 hora com plano de ação</h2>
-      <p class="lead-modal-sub">Descreve rápido o que você precisa destravar. Vou avaliar se consigo resolver em 1 hora e a gente combina horário pelo WhatsApp.</p>
-
-      <form class="lead-form" data-service="consultoria" novalidate>
-        <div class="lead-field">
-          <label for="cons-nome">Nome completo <span class="req">*</span></label>
-          <input id="cons-nome" name="nome" type="text" autocomplete="name" required minlength="2" placeholder="Como você se chama" />
-        </div>
-
-        <div class="lead-form-row">
-          <div class="lead-field">
-            <label for="cons-whatsapp">WhatsApp <span class="req">*</span></label>
-            <input id="cons-whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" required placeholder="(00) 00000-0000" />
-          </div>
-          <div class="lead-field">
-            <label for="cons-email">E-mail <span class="req">*</span></label>
-            <input id="cons-email" name="email" type="email" autocomplete="email" required placeholder="voce@email.com" />
-          </div>
-        </div>
-
-        <div class="lead-field">
-          <label for="cons-objetivo">O que você precisa destravar em 1 hora? <span class="req">*</span></label>
-          <textarea id="cons-objetivo" name="objetivo" required minlength="10" rows="4" placeholder="Ex: preciso auditar o pixel e a Conversion API da minha e-commerce. CPL subiu 60% em 2 semanas e não sei o que quebrou."></textarea>
-        </div>
-
-        <div class="lead-form-status" data-status role="alert"></div>
-
-        <button type="submit" class="lead-modal-submit">
-          <span data-label>Enviar e ir para o WhatsApp</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.247-.694.247-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 22h-.004a9.87 9.87 0 0 1-5.031-1.378l-3.741.982.998-3.648a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 5.454.003 9.891 4.437 9.893 9.884-.003 5.45-4.437 9.884-9.888 9.884Z"/></svg>
-        </button>
-        <p class="lead-modal-note">Sem spam. Seus dados são usados só pra entender seu problema e responder no WhatsApp.</p>
+        <p class="lead-modal-note">Sem spam. Seus dados são usados só pra preparar a nossa conversa no WhatsApp.</p>
       </form>
     </div>
   </div>
@@ -3868,6 +3874,9 @@
 
       // Mapa preço-por-serviço (usado em ClickPricing* e Lead)
       var pricingMap = {
+        aula_97:         { event: 'ClickPricingAula97',     value: 97,   label: 'Aula Individual R$ 97' },
+        mentoria:        { event: 'ClickPricingMentoria',   value: 497,  label: 'Mentoria 90 dias' },
+        gestao:          { event: 'ClickPricingGestao',     value: 1500, label: 'Gestão de Tráfego' },
         aula_grupo:      { event: 'ClickPricingGrupo',      value: 997,  label: 'Aula em Grupo' },
         aula_particular: { event: 'ClickPricingParticular', value: 1335, label: 'Aula Particular' },
         consultoria:     { event: 'ClickConsultoria',       value: 397,  label: 'Consultoria Avulsa' },
@@ -4089,6 +4098,8 @@
             empresa:     (fd.get('empresa')     || '').toString().trim(),
             faturamento: (fd.get('faturamento') || '').toString().trim(),
             objetivo:    (fd.get('objetivo')    || '').toString().trim(),
+            anuncia:     (fd.get('anuncia')     || '').toString().trim(),
+            verba:       (fd.get('verba')       || '').toString().trim(),
             utm:         attribution.utm,
             fbclid:      attribution.fbclid,
             gclid:       attribution.gclid,
