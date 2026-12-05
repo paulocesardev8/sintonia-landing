@@ -711,6 +711,8 @@
     .cl-item.on::before { background: var(--crt); box-shadow: 0 0 12px rgba(255, 138, 61, .7); }
     .cl-item.now::before { background: var(--crt-hi); }
     .cl-item > div { opacity: .4; transition: opacity .4s; }
+    .cl-subjects { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .cl-subjects span { font-family: var(--font-mono); font-size: 11px; color: var(--crt-hi); padding: 3px 9px; border: 1px solid rgba(255, 138, 61, .35); border-radius: 999px; background: rgba(255, 138, 61, .06); }
     .cl-item.on > div { opacity: 1; }
     .timeline { position: relative; }
     .tl-radar { position: absolute; left: -10px; top: 0; width: 18px; height: 18px; pointer-events: none; will-change: transform; z-index: 2; }
@@ -1214,8 +1216,8 @@
               <li>Grupo no WhatsApp pra tirar dúvida</li>
               <li>Porta de entrada mais acessível</li>
             </ul>
-            <div class="fl-price">Próxima turma<small>valor e datas no WhatsApp · vagas limitadas</small></div>
-            <a class="fl-cta sec" href="https://wa.me/5519987358774?text=Oi%20Paulo%2C%20quero%20entrar%20na%20pr%C3%B3xima%20turma%20da%20mentoria%20em%20grupo." target="_blank" rel="noopener">Quero entrar na turma <span>→</span></a>
+            <div class="fl-price">Lista de espera<small>próxima turma com data a anunciar · quem está na lista fica sabendo primeiro</small></div>
+            <a class="fl-cta sec" href="https://wa.me/5519987358774?text=Oi%20Paulo%2C%20quero%20entrar%20na%20lista%20de%20espera%20da%20mentoria%20em%20grupo." target="_blank" rel="noopener">Entrar na lista de espera <span>→</span></a>
           </div>
           <div class="fl-holes"><i></i><i></i></div>
         </article>
@@ -1377,9 +1379,10 @@
         <span class="tl-fill" id="tlFill" aria-hidden="true"></span>
         <span class="tl-radar" id="tlRadar" aria-hidden="true"></span>
         <li class="cl-item latest">
-          <div class="cl-ver">v5.1.0 <span class="year">2026</span><span class="tag">atual</span></div>
-          <div class="cl-title">Ciência de Dados com foco em IA · Faculdade Descomplica</div>
-          <div class="cl-notes">Graduação em Ciência de Dados, com ênfase em inteligência artificial: redes neurais, NLP (processamento de linguagem natural) e análise de dados. Tudo isso entra na leitura de cada campanha.</div>
+          <div class="cl-ver">v5.1.0 <span class="year">2023 → nov 2026</span><span class="tag">atual</span></div>
+          <div class="cl-title">Formado em Ciência de Dados · Descomplica</div>
+          <div class="cl-notes">Superior Tecnólogo em Ciência de Dados pelo Centro Universitário União das Américas Descomplica, com foco em inteligência artificial. Hoje, isso entra na leitura de cada campanha: do público ao criativo e ao orçamento.</div>
+          <div class="cl-subjects"><span>Redes Neurais e Deep Learning</span><span>Processamento de Linguagem Natural</span><span>Visão Computacional</span><span>Probabilidade e Estatística</span><span>BI e Big Data</span><span>Clusterização de Dados</span><span>Ciência de Dados para Negócios</span><span>Redes Sociais e Marketing Digital</span></div>
         </li>
         <li class="cl-item">
           <div class="cl-ver">v5.0.0 <span class="year">2026</span></div>
@@ -2189,7 +2192,7 @@
       caminhos: function () {
         print('GESTAO.EXE     gestão de tráfego ..... a partir de R$ 1.500/mês');
         print('MENTORIA.EXE   mentoria 1:1 90 dias .. R$ 497/mês');
-        print('TURMA.EXE      mentoria em grupo ..... próxima turma');
+        print('TURMA.EXE      mentoria em grupo ..... lista de espera');
         print('3 caminho(s) encontrado(s). o método é o mesmo nos três.', 'mu');
       },
       contato: function () {
