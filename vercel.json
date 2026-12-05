@@ -3,7 +3,8 @@
   "cleanUrls": true,
   "rewrites": [
     { "source": "/obrigado", "destination": "/obrigado.html" },
-    { "source": "/novo", "destination": "/novo.html" }
+    { "source": "/novo", "destination": "/novo.html" },
+    { "source": "/classico", "destination": "/classico.html" }
   ],
   "headers": [
     {
