@@ -20,10 +20,11 @@
     var q = null, s = null;
     try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
     try { s = localStorage.getItem('ss_lang'); } catch (e) {}
-    if (q === 'en' || q === 'pt') { s = q; try { localStorage.setItem('ss_lang', q); } catch (e) {} }
-    var l = s || (/^pt/i.test(navigator.language || 'pt') ? 'pt' : 'en');
-    window.__lang = l === 'en' ? 'en' : 'pt';
-    document.documentElement.lang = window.__lang === 'en' ? 'en' : 'pt-BR';
+    if (q === 'en' || q === 'pt' || q === 'es') { s = q; try { localStorage.setItem('ss_lang', q); } catch (e) {} }
+    var nl = navigator.language || 'pt';
+    var l = s || (/^pt/i.test(nl) ? 'pt' : /^es/i.test(nl) ? 'es' : 'en');
+    window.__lang = l === 'en' || l === 'es' ? l : 'pt';
+    document.documentElement.lang = window.__lang === 'pt' ? 'pt-BR' : window.__lang;
   })();</script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js" defer></script>
 
@@ -1183,6 +1184,7 @@
       <div class="lang" role="group" aria-label="Idioma">
         <button type="button" data-lang="pt" lang="pt-BR">PT</button>
         <button type="button" data-lang="en" lang="en">EN</button>
+        <button type="button" data-lang="es" lang="es">ES</button>
       </div>
     </div>
   </header>
@@ -1882,7 +1884,7 @@
     (function () {
       var st = document.getElementById('aulaoStrip'), seen = null;
       try { seen = sessionStorage.getItem('ss_strip_x'); } catch (e) {}
-      if (window.__lang === 'en' || seen) return;
+      if (window.__lang !== 'pt' || seen) return;
       st.hidden = false;
       document.body.classList.add('has-strip');
       document.getElementById('aulaoStripX').addEventListener('click', function () {
@@ -2565,6 +2567,7 @@
     });
     cmds.ls = cmds.faq; cmds['?'] = cmds.help; cmds.servicos = cmds.caminhos;
     cmds.paths = cmds.caminhos; cmds.contact = cmds.contato; cmds['sudo hire'] = cmds['sudo contratar'];
+    cmds.caminos = cmds.caminhos; cmds.contacto = cmds.contato;
     function run(raw, label) {
       var c = raw.trim().replace(/\s+/g, ' ');
       print('<span class="pr">' + PROMPT + '</span> ' + (label || c).replace(/</g, '&lt;'));
