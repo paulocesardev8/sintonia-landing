@@ -708,9 +708,28 @@
     .win-info p strong { color: var(--white); }
     .win-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 16px; }
     .win-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-    .win-links a { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 7px 14px; font-size: 13px; font-weight: 600; color: var(--white); border: 1px solid var(--line-2); border-radius: 999px; transition: border-color .2s, background .2s, color .2s; }
-    .win-links a:hover { border-color: var(--orange); background: rgba(232, 98, 26, .12); color: var(--orange-b); }
+    .win-links button { font-family: inherit; background: none; cursor: pointer; }
+    .win-links button::after { content: '⤢'; font-size: 12px; opacity: .75; }
+    .win-links a, .win-links button { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 7px 14px; font-size: 13px; font-weight: 600; color: var(--white); border: 1px solid var(--line-2); border-radius: 999px; transition: border-color .2s, background .2s, color .2s; }
+    .win-links button:hover, .win-links a:hover { border-color: var(--orange); background: rgba(232, 98, 26, .12); color: var(--orange-b); }
     .win-links a::after { content: '↗'; font-size: 12px; opacity: .75; }
+    .win-shot.open-proj { cursor: zoom-in; }
+    .win-shot .shot-hint { position: absolute; left: 12px; bottom: 12px; z-index: 2; padding: 5px 10px; font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--white); background: rgba(10, 10, 11, .78); border: 1px solid var(--line-2); border-radius: 999px; pointer-events: none; transition: border-color .2s, color .2s; }
+    .win-shot.open-proj:hover .shot-hint { border-color: var(--orange); color: var(--orange-b); }
+    .proj { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: clamp(10px, 3vw, 40px); background: rgba(5, 5, 6, .82); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    .proj[hidden] { display: none; }
+    .proj-box { display: flex; flex-direction: column; width: min(1040px, 100%); height: min(92vh, 100%); background: #0f1012; border: 1px solid var(--line-2); border-radius: 12px; overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, .6); }
+    .proj-bar { display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 16px; border-bottom: 1px solid var(--line); font-family: var(--font-mono); font-size: 12px; }
+    .proj-bar .ttl { color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .proj-tabs { display: flex; gap: 6px; margin-left: auto; }
+    .proj-tabs button, .proj-x { min-height: 34px; padding: 6px 12px; font: inherit; color: var(--soft); background: none; border: 1px solid var(--line-2); border-radius: 999px; cursor: pointer; transition: color .15s, border-color .15s, background .15s; }
+    .proj-tabs button:hover, .proj-x:hover { color: var(--white); border-color: var(--orange); }
+    .proj-tabs button[aria-selected="true"] { color: #0A0A0B; background: var(--orange); border-color: var(--orange); font-weight: 700; }
+    .proj-x { min-width: 34px; padding: 6px 0; font-size: 16px; line-height: 1; }
+    .proj-scroll { flex: 1; overflow-y: auto; overscroll-behavior: contain; background: #fff; }
+    .proj-scroll img { display: block; width: 100%; height: auto; }
+    .proj-note { padding: 8px 16px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 11px; color: var(--muted, #8a8a8f); }
+    @media (max-width: 640px) { .proj-bar .ttl { display: none; } .proj-tabs { margin-left: 0; } }
     .win-tags span { font-family: var(--font-mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; color: var(--orange); background: rgba(232, 98, 26, .08); border-radius: 999px; }
 
     .mock { position: absolute; inset: 0; padding: 14px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; overflow: hidden; }
@@ -1388,6 +1407,7 @@
               <h3>Trevo Pisos e Revestimentos</h3>
               <p><strong>9.147 conversas</strong> no WhatsApp via Meta Ads, a <strong>R$ 2,59</strong> cada. No Mercado Livre, as vendas foram de <strong>61 para ~135 por mês</strong> depois das campanhas.</p>
               <div class="win-tags"><span>Meta Ads</span><span>WhatsApp</span><span>Mercado Livre</span></div>
+              <div class="win-links"><a href="https://www.instagram.com/trevosantagertrudes/" target="_blank" rel="noopener">Instagram</a></div>
             </div>
           </div>
         </article>
@@ -1395,7 +1415,8 @@
         <article class="win">
           <div class="win-bar"><span class="ttl">sg-brasil.exe — 02/05</span><span class="btns"><i>_</i><i>□</i><i>×</i></span></div>
           <div class="win-body">
-            <div class="win-shot">
+            <div class="win-shot open-proj" role="button" tabindex="0" data-proj="0" aria-label="Ver o projeto completo da SG Brasil Porcelanato">
+              <span class="shot-hint">clique pra ver o projeto inteiro</span>
               <img src="novo/case-sg.webp" alt="Página inicial do site da SG Brasil Porcelanato" width="720" height="484" loading="lazy" decoding="async" />
               <img class="pip" src="novo/case-sgloja.webp" alt="Loja de nichos de porcelanato da SG Brasil" width="720" height="484" loading="lazy" decoding="async" />
             </div>
@@ -1404,6 +1425,7 @@
               <h3>SG Brasil Porcelanato</h3>
               <p>Landing page de alto padrão com vitrine de grandes formatos e uma <strong>loja de nichos</strong> com carrinho que fecha o orçamento direto no WhatsApp. Pixel do Meta instalado desde o primeiro dia.</p>
               <div class="win-tags"><span>Next.js</span><span>E-commerce</span><span>Meta Pixel</span></div>
+              <div class="win-links"><button type="button" data-proj="0">Ver a landing inteira</button><button type="button" data-proj="1">Ver a loja de nichos</button></div>
             </div>
           </div>
         </article>
@@ -1434,6 +1456,7 @@
               <h3>Capital Aventuras</h3>
               <p>Agência de excursões. Criativos e campanhas de destinos como Caldas Novas e Porto Seguro, e aulas pra equipe tocar o dia a dia sozinha.</p>
               <div class="win-tags"><span>Freelance</span><span>Criativos</span><span>Aulas</span></div>
+              <div class="win-links"><a href="https://www.instagram.com/capital_aventuras/" target="_blank" rel="noopener">Instagram</a></div>
             </div>
           </div>
         </article>
@@ -1817,6 +1840,21 @@
     </div>
   </footer>
 
+  <div class="proj" id="proj" hidden role="dialog" aria-modal="true" aria-label="Projeto completo da SG Brasil Porcelanato">
+    <div class="proj-box">
+      <div class="proj-bar">
+        <span class="ttl">sg-brasil.exe — projeto completo</span>
+        <div class="proj-tabs" role="tablist">
+          <button type="button" role="tab" data-i="0" aria-selected="true">Landing page</button>
+          <button type="button" role="tab" data-i="1" aria-selected="false">Loja de nichos</button>
+        </div>
+        <button type="button" class="proj-x" id="projX" aria-label="Fechar">×</button>
+      </div>
+      <div class="proj-scroll" id="projScroll" data-lenis-prevent><img id="projImg" alt="" width="1000" decoding="async" /></div>
+      <div class="proj-note">role pra ver a página inteira · Next.js + Tailwind · carrinho que fecha o orçamento no WhatsApp</div>
+    </div>
+  </div>
+
   <script src="i18n.js"></script>
   <script>
   (function () {
@@ -1921,6 +1959,44 @@
     }
     if (document.readyState === 'complete') initLenis(); else window.addEventListener('load', initLenis);
     document.addEventListener('DOMContentLoaded', initLenis);
+
+    // ============================================================
+    // PROJETO SG — prints da landing e da loja em tela cheia
+    // ============================================================
+    var proj = $('proj'), projImg = $('projImg'), projScroll = $('projScroll'), projLast = null;
+    var projShots = [
+      ['briefing/sg-landing-inteira.webp', 5362, T('Print da landing page inteira da SG Brasil Porcelanato')],
+      ['briefing/sg-loja-inteira.webp', 4479, T('Print da loja de nichos da SG Brasil Porcelanato')]
+    ];
+    var projTabs = proj.querySelectorAll('[data-i]');
+    function projShow(i) {
+      var sh = projShots[i];
+      projImg.src = sh[0]; projImg.height = sh[1]; projImg.alt = sh[2];
+      projScroll.scrollTop = 0;
+      Array.prototype.forEach.call(projTabs, function (b) { b.setAttribute('aria-selected', String(+b.dataset.i === i)); });
+    }
+    function projOpen(i, from) {
+      projLast = from || null;
+      projShow(i);
+      proj.hidden = false;
+      document.documentElement.style.overflow = 'hidden';
+      if (lenis) lenis.stop();
+      $('projX').focus();
+    }
+    function projClose() {
+      proj.hidden = true;
+      document.documentElement.style.overflow = '';
+      if (lenis) lenis.start();
+      if (projLast) projLast.focus({ preventScroll: true });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('.win [data-proj]'), function (el) {
+      el.addEventListener('click', function () { projOpen(+el.dataset.proj, el); });
+      el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); projOpen(+el.dataset.proj, el); } });
+    });
+    Array.prototype.forEach.call(projTabs, function (b) { b.addEventListener('click', function () { projShow(+b.dataset.i); }); });
+    $('projX').addEventListener('click', projClose);
+    proj.addEventListener('click', function (e) { if (e.target === proj) projClose(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !proj.hidden) projClose(); });
 
     function goTo(y) {
       if (lenis) lenis.scrollTo(y, { duration: 1.6 });
