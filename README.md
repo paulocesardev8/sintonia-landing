@@ -1,103 +1,108 @@
-# Sintonia Solutions — Landing Page
+# Sintonia Solutions — High-Performance Landing Page & Conversion Tracking
 
-Landing page institucional de Paulo Cesar / Sintonia Solutions: gestão de tráfego pago, mentoria individual (aula particular) e turmas em grupo.
+The website of my growth and paid-traffic business, built from scratch with **zero frameworks**: one hand-crafted HTML page with lazily loaded 3D scenes, two serverless functions for lead capture and **server-side conversion tracking**, deployed on Vercel.
 
-🔗 **Produção:** [sintoniasolutions.com.br](https://sintoniasolutions.com.br)
+🔗 **Live:** [sintoniasolutions.com.br](https://sintoniasolutions.com.br)
+
+> The site content is in Portuguese (it serves the Brazilian market). The code, architecture and this case study are what this repository showcases.
 
 ---
 
-## Stack
+## The problem
 
-- HTML5 semântico
-- CSS inline (tokens via `:root` custom properties, mobile-first)
-- JavaScript vanilla (sem dependências)
-- Fontes: Inter + Space Grotesk + JetBrains Mono (via Google Fonts)
+A service business needs a page that **loads fast on mobile**, **looks premium**, and, most importantly, **tells the ad platforms exactly which visitors became leads and customers**. Browser-only pixels lose a large share of events (ad blockers, iOS privacy, closed tabs), which makes campaign optimization guesswork.
 
-Sem framework, sem build step. É um arquivo único (`index.html`) servido como estático.
+## The solution
 
-## Estrutura
+- A lightweight, framework-free front end tuned for Core Web Vitals.
+- A lead-qualification flow that sends structured leads to a CRM board and hands the visitor off to WhatsApp with full context.
+- **Server-side purchase tracking**: the payment provider's webhook triggers a Meta Conversions API event, so every sale is attributed even when the browser pixel fails.
+
+## Architecture
+
+```
+                         ┌──────────────────────────┐
+ Visitor ──► index.html ─┤ Meta Pixel (browser)     │──► Meta Ads
+   │                     └──────────────────────────┘
+   │  qualification form
+   ▼
+ /api/lead  (Vercel Function)
+   ├─► Trello API: creates a card in the "new lead" list (with UTMs, fbclid, gclid)
+   └─► returns a pre-filled WhatsApp URL with the lead's context
+
+ Payment approved (InfinitePay)
+   ▼
+ /api/infinitepay-webhook  (Vercel Function)
+   ├─► SHA-256 hashing of customer PII (email, phone, name) for Advanced Matching
+   └─► Meta Conversions API: server-side "Purchase" event (value in BRL)
+```
+
+## Highlights
+
+### Performance
+- Hero video reduced by **~90% (16 MB → 1.6 MB)**, with a poster image and immutable caching.
+- Critical images served as **WebP**, with the **LCP element preloaded**.
+- **Non-blocking font loading** and inline CSS (one round-trip for first paint).
+- **Three.js loaded on demand** through dynamic `import()` and an import map, so 3D scenes never block the first render.
+- Long-lived `Cache-Control: immutable` headers for media, images and fonts (`vercel.json`).
+
+### Tracking & growth engineering
+- Meta Pixel with custom events plus **Advanced Matching** on the Lead event, raising Meta's **Event Match Quality from ~6 to ~9**.
+- **Server-side Purchase events** through the Meta Conversions API, triggered by the payment webhook.
+- UTM, `fbclid` and `gclid` captured with each lead for attribution.
+
+### Front end & UX
+- Scroll-driven scenes, a 3D laptop, and smooth scrolling (Lenis) built with vanilla JavaScript, `IntersectionObserver` and `requestAnimationFrame`.
+- Lead qualification modal shown before the WhatsApp hand-off.
+- Launch pop-up with a countdown by pricing tier and a thank-you page.
+
+### Accessibility
+- Semantic HTML, skip link, `aria-label` on icon controls and visible keyboard focus.
+- WCAG AA contrast and a clear heading hierarchy.
+- Respects `prefers-reduced-motion` (turns off marquees, reveals and smooth scroll).
+- Touch targets of at least 44 px.
+
+## Tech stack
+
+HTML5 · CSS (custom properties, mobile-first) · vanilla JavaScript · Three.js · Lenis · Node.js serverless functions · Vercel · Meta Pixel & Conversions API · Trello API · InfinitePay webhooks
+
+## Project structure
 
 ```
 .
-├── index.html               # Página completa (HTML + CSS + JS inline)
-├── copy.txt                 # Copy de referência (não publicada)
-├── design system.txt        # Tokens de design de referência (não publicado)
-├── video hero lp.mp4        # Vídeo de fundo do hero (autoplay/muted/loop)
-├── logo sintonia atual.png  # Logo da marca (header + footer)
-├── fotos paulo/             # Retratos do Paulo (sobre / verdadeiro problema)
-└── aulas fotos/             # Screenshots de aulas reais (galeria/marquee)
+├── index.html               # main landing page (HTML + CSS + JS inline)
+├── classico.html            # previous version of the landing page (/classico)
+├── novo.html                # portfolio / cases page (/novo)
+├── contractors.html         # landing page for Brazilian contractors in the US
+├── house-cleaning.html      # landing page for Brazilian house-cleaning businesses in the US
+├── obrigado.html            # thank-you page after purchase
+├── api/
+│   ├── lead.js              # lead form → Trello card + WhatsApp hand-off
+│   └── infinitepay-webhook.js  # payment webhook → Meta Conversions API
+├── vercel.json              # rewrites, clean URLs and cache headers
+└── *.webp, *.png, *.mp4     # images, hero video and poster
 ```
 
-## Rodar localmente
+## Running locally
 
-Como é HTML estático, qualquer servidor local serve. Exemplo:
+It is a static site, so any local server works:
 
 ```bash
-# Python
-python -m http.server 5500
-
-# Node (com http-server global)
+npx vercel dev          # runs the page and the /api functions
+# or, page only:
 npx http-server -p 5500
-
-# VS Code: extensão Live Server
 ```
 
-Abra `http://localhost:5500/`.
+### Environment variables (Vercel)
 
-## Deploy (Vercel)
+| Variable | Used by | Purpose |
+|---|---|---|
+| `TRELLO_API_KEY`, `TRELLO_TOKEN`, `TRELLO_LIST_ID` | `api/lead.js` | Create lead cards in Trello |
+| `META_PIXEL_ID` | `api/infinitepay-webhook.js` | Pixel that receives server events |
+| `META_CAPI_ACCESS_TOKEN` | `api/infinitepay-webhook.js` | Conversions API access token |
 
-Projeto configurado como **Other** na Vercel — sem build command, output directory é a raiz do repo.
-
-### vercel.json (opcional)
-
-Não é necessário, mas recomendado para forçar cache longo dos assets:
-
-```json
-{
-  "headers": [
-    {
-      "source": "/(.*\\.(mp4|png|jpg|jpeg|webp|svg))",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
-    }
-  ]
-}
-```
-
-## Seções da página
-
-1. Hero (vídeo de fundo, headline em 2 linhas, CTA WhatsApp)
-2. Micro garantias (atendimento direto, diagnóstico gratuito, transparência)
-3. Problema / virada (split com retrato do Paulo)
-4. O que é a Sintonia Solutions
-5. Diferenciais (3 cards)
-6. Pilares do método (4 blocos)
-7. CTA intermediário
-8. Para quem é (3 colunas — Gestão, Particular, Grupo)
-9. Aulas reais (carrossel infinito de 8 fotos)
-10. Garantia (90 dias / 7 dias)
-11. Investimento (3 cards de preço)
-12. Sobre Paulo Cesar
-13. FAQ (acordeon)
-14. CTA final + redes sociais
-15. Rodapé
-
-## Acessibilidade
-
-- HTML semântico (`<header>`, `<main>`, `<nav>`, `<section>`, `<footer>`, `<details>`)
-- Skip link no topo
-- `aria-label` em controles e botões com ícone
-- Contraste mínimo WCAG AA
-- Navegação por teclado (focus visível)
-- Respeita `prefers-reduced-motion` (desliga marquee, reveal, scroll smooth)
-- Botões com área de toque mínima de 44px
-
-## Performance
-
-- Zero JS de terceiros
-- Imagens com `loading="lazy"` (exceto hero)
-- Vídeo do hero com `preload="auto"` e `muted` (autoplay nativo)
-- CSS inline (1 round-trip)
+Without the Meta token, the webhook still returns `200` and simply skips the server-side event.
 
 ---
 
-© Sintonia Solutions · Paulo Cesar
+**Paulo Cesar**, Front-end Developer & Growth Engineer · [LinkedIn](https://www.linkedin.com/in/paulo-cesar-techmkt/) · [GitHub](https://github.com/paulocesardev8)
