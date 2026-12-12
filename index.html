@@ -226,6 +226,23 @@
     /* ============================================================
        TOPBAR
        ============================================================ */
+    /* faixa do aulão (só em PT) */
+    .aulao-strip { position: absolute; top: 0; left: 0; right: 0; z-index: 101; display: flex; align-items: center; justify-content: center; gap: 10px; height: 36px; padding: 0 44px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; color: #fff; background: var(--grad); }
+    .aulao-strip[hidden] { display: none; }
+    .aulao-strip a { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .aulao-strip a u { text-underline-offset: 3px; }
+    .aulao-strip a:hover u { text-decoration-thickness: 2px; }
+    .aulao-strip .live-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #fff; box-shadow: 0 0 8px #fff; animation: pulse 2s ease-in-out infinite; }
+    .aulao-strip button { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 30px; height: 30px; font-size: 16px; line-height: 1; color: #fff; background: none; border: 0; border-radius: 50%; cursor: pointer; opacity: .8; }
+    .aulao-strip button:hover { opacity: 1; background: rgba(0, 0, 0, .15); }
+    body.has-strip .topbar { transition: top .25s, background .25s, border-color .25s; }
+    body.has-strip .topbar:not(.is-scrolled) { top: 36px; }
+    body.has-strip .intro-top { top: 112px; }
+    @media (max-width: 899px) {
+      body.has-strip .hero-title { top: calc(17vh + 34px); }
+      body.has-strip .intro-bottom { top: calc(17vh + 2 * .9 * clamp(2.6rem, 12.4vw, 5.6rem) + 56px); }
+    }
+    @media (max-width: 520px) { .aulao-strip { font-size: 11px; padding: 0 38px 0 12px; } .aulao-strip .hide-sm { display: none; } }
     .topbar {
       position: fixed;
       top: 0; left: 0; right: 0;
@@ -1142,6 +1159,10 @@
   </div>
 
   <!-- TOPBAR =================================================== -->
+  <div class="aulao-strip" id="aulaoStrip" hidden>
+    <a href="/aulao"><span class="live-dot" aria-hidden="true"></span><span><b>Aulão gratuito</b><span class="hide-sm"> toda</span> quarta, 20h<span class="hide-sm"> · ao vivo</span> · <u>quero o link</u></span></a>
+    <button type="button" id="aulaoStripX" aria-label="Fechar aviso do aulão">×</button>
+  </div>
   <header class="topbar" id="topbar">
     <a href="#topo" class="brand">
       <img src="logo-sintonia-144.webp" alt="" width="28" height="28" />
@@ -1856,6 +1877,21 @@
   </div>
 
   <script src="i18n.js"></script>
+  <script>
+    // faixa do aulão: só na versão em português; o × esconde até fechar a aba
+    (function () {
+      var st = document.getElementById('aulaoStrip'), seen = null;
+      try { seen = sessionStorage.getItem('ss_strip_x'); } catch (e) {}
+      if (window.__lang === 'en' || seen) return;
+      st.hidden = false;
+      document.body.classList.add('has-strip');
+      document.getElementById('aulaoStripX').addEventListener('click', function () {
+        st.hidden = true;
+        document.body.classList.remove('has-strip');
+        try { sessionStorage.setItem('ss_strip_x', '1'); } catch (e) {}
+      });
+    })();
+  </script>
   <script>
   (function () {
     'use strict';

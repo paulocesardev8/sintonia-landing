@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0A0A0B" />
+  <title>Aulão gratuito toda quarta, 20h — Sintonia Solutions</title>
+  <meta name="description" content="Aulão gratuito e ao vivo de tráfego pago com Paulo Cesar, toda quarta às 20h. Conta real na tela, tira-dúvidas ao vivo e o link direto no seu WhatsApp." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Aulão gratuito de tráfego pago · toda quarta, 20h" />
+  <meta property="og:description" content="Ao vivo com Paulo Cesar. Conta real na tela e tira-dúvidas. O link chega no seu WhatsApp." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://sintoniasolutions.com.br/briefing/paulo-estudio.webp" />
+  <link rel="icon" type="image/webp" href="logo-sintonia-144.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" />
+
+  <!-- Meta Pixel (mesmo do site) -->
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '425164433308044');
+    fbq('track', 'PageView');
+  </script>
+
+  <style>
+    :root {
+      --bg: #0A0A0B; --bg-2: #111214; --card: #17181B;
+      --line: rgba(255, 255, 255, .08); --line-2: rgba(255, 255, 255, .15);
+      --white: #fff; --smoke: #E5E5E5; --soft: #A1A1AA; --muted: #71717A; --success: #22C55E;
+      --orange: #E8621A; --orange-b: #FF6208; --raspberry: #C30147;
+      --grad: linear-gradient(135deg, #C30147 0%, #E8621A 55%, #FF6208 100%);
+      --grad-btn: linear-gradient(135deg, #E8621A 0%, #FF6208 100%);
+      --crt: #FF8A3D;
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --pad: 20px;
+    }
+    @media (min-width: 900px) { :root { --pad: 48px; } }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { background: var(--bg); color: var(--smoke); font-family: var(--font-body); font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    em { font-style: normal; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .wrap { width: min(1120px, 100%); margin: 0 auto; padding: 0 var(--pad); }
+    .mono { font-family: var(--font-mono); }
+    .kicker { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--orange); }
+    .kicker::before { content: ''; width: 22px; height: 1px; background: currentColor; }
+
+    /* topo */
+    .top { position: sticky; top: 0; z-index: 50; background: rgba(10, 10, 11, .85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 16px; }
+    .brand img { width: 28px; height: 28px; border-radius: 6px; }
+    .onair { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; color: var(--soft); border: 1px solid var(--line-2); border-radius: 999px; }
+    .onair i { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+    .onair.live { color: var(--white); border-color: var(--raspberry); }
+    .onair.live i { background: #ff2d55; box-shadow: 0 0 10px #ff2d55; animation: pulse 1.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { opacity: .35; } }
+
+    /* botões */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 14px 26px; font-family: var(--font-display); font-weight: 700; font-size: 17px; color: #fff; background: var(--grad-btn); border: 0; border-radius: 999px; cursor: pointer; box-shadow: 0 10px 34px rgba(232, 98, 26, .35); transition: transform .2s, box-shadow .2s; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(232, 98, 26, .5); }
+    .btn svg { width: 22px; height: 22px; }
+    .note { margin-top: 12px; font-size: 13px; color: var(--muted); }
+
+    /* hero */
+    .hero { position: relative; padding: clamp(48px, 8vw, 96px) 0 clamp(48px, 7vw, 80px); overflow: hidden; }
+    .hero::before { content: ''; position: absolute; inset: -20% -10% auto; height: 120%; background: radial-gradient(50% 50% at 70% 30%, rgba(232, 98, 26, .18), transparent 70%), radial-gradient(40% 40% at 20% 10%, rgba(195, 1, 71, .14), transparent 70%); pointer-events: none; }
+    .hero .wrap { position: relative; display: grid; gap: 44px; align-items: center; }
+    @media (min-width: 960px) { .hero .wrap { grid-template-columns: 1.15fr .85fr; } }
+    h1 { margin: 18px 0 18px; font-family: var(--font-display); font-weight: 700; font-size: clamp(2.4rem, 6vw, 4.4rem); line-height: 1.02; letter-spacing: -.03em; color: var(--white); }
+    .lead { max-width: 560px; font-size: clamp(16px, 1.6vw, 18px); color: var(--soft); }
+    .lead strong { color: var(--white); }
+    .hero-cta { margin-top: 30px; }
+
+    /* rádio / contagem */
+    .radio { padding: 22px; background: linear-gradient(180deg, #17181B, #0E0F11); border: 1px solid var(--line-2); border-radius: 18px; box-shadow: 0 30px 80px rgba(0, 0, 0, .5); }
+    .radio-head { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
+    .freq { margin: 16px 0 4px; font-family: var(--font-mono); font-size: 13px; color: var(--crt); }
+    .tema { font-family: var(--font-display); font-weight: 600; font-size: 21px; line-height: 1.25; color: var(--white); }
+    .when { margin-top: 10px; font-size: 14px; color: var(--soft); }
+    .when b { color: var(--white); }
+    .count { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 20px; }
+    .count div { padding: 12px 4px 10px; text-align: center; background: #0A0A0B; border: 1px solid var(--line); border-radius: 10px; }
+    .count b { display: block; font-family: var(--font-mono); font-weight: 700; font-size: clamp(22px, 3vw, 30px); color: var(--crt); text-shadow: 0 0 14px rgba(255, 138, 61, .45); line-height: 1.1; }
+    .count span { font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    .live-now { display: none; margin-top: 20px; padding: 16px; text-align: center; font-family: var(--font-mono); font-weight: 700; letter-spacing: .1em; color: #fff; background: rgba(255, 45, 85, .12); border: 1px solid rgba(255, 45, 85, .5); border-radius: 10px; }
+    .is-live .count { display: none; }
+    .is-live .live-now { display: block; }
+    .dial { position: relative; height: 26px; margin-top: 18px; border-top: 1px solid var(--line); background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .14) 0 1px, transparent 1px 12px) bottom / 100% 10px no-repeat; }
+    .dial::after { content: ''; position: absolute; left: 62%; bottom: 0; width: 2px; height: 22px; background: var(--orange); box-shadow: 0 0 10px var(--orange); }
+
+    /* seções */
+    section.block { padding: clamp(56px, 8vw, 96px) 0; border-top: 1px solid var(--line); }
+    h2 { margin: 14px 0 12px; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.9rem, 4vw, 2.8rem); line-height: 1.08; letter-spacing: -.02em; color: var(--white); }
+    .sub { max-width: 620px; color: var(--soft); }
+    .cards { display: grid; gap: 16px; margin-top: 36px; }
+    @media (min-width: 760px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+    .card { padding: 24px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+    .card .n { font-family: var(--font-mono); font-size: 12px; color: var(--orange); }
+    .card h3 { margin: 10px 0 8px; font-family: var(--font-display); font-size: 20px; color: var(--white); line-height: 1.25; }
+    .card p { font-size: 15px; color: var(--soft); }
+
+    .who { display: grid; gap: 12px; margin-top: 32px; list-style: none; }
+    @media (min-width: 760px) { .who { grid-template-columns: repeat(3, 1fr); } }
+    .who li { display: flex; gap: 12px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px; color: var(--smoke); }
+    .who li::before { content: '✓'; flex: none; font-family: var(--font-mono); color: var(--success); }
+
+    .strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 32px; }
+    @media (min-width: 760px) { .strip { grid-template-columns: repeat(4, 1fr); } }
+    .strip figure { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 12px; border: 1px solid var(--line); background: #111; }
+    .strip img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.85); }
+    .strip figcaption { position: absolute; left: 8px; bottom: 8px; padding: 3px 8px; font-family: var(--font-mono); font-size: 10px; letter-spacing: .06em; color: #fff; background: rgba(0, 0, 0, .7); border-radius: 999px; }
+
+    .about { display: grid; gap: 32px; align-items: center; }
+    @media (min-width: 860px) { .about { grid-template-columns: 300px 1fr; } }
+    .about img { width: 100%; max-width: 300px; aspect-ratio: 1; object-fit: cover; border-radius: 18px; border: 1px solid var(--line-2); }
+    .about p { margin-top: 12px; color: var(--soft); }
+    .about p strong { color: var(--white); }
+    .about a.more { display: inline-block; margin-top: 18px; font-family: var(--font-mono); font-size: 13px; color: var(--orange); }
+    .about a.more:hover { color: var(--orange-b); }
+
+    .faq { margin-top: 28px; display: grid; gap: 10px; }
+    .faq details { padding: 16px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+    .faq summary { cursor: pointer; font-family: var(--font-display); font-weight: 600; color: var(--white); list-style: none; }
+    .faq summary::after { content: '+'; float: right; color: var(--orange); font-family: var(--font-mono); }
+    .faq details[open] summary::after { content: '−'; }
+    .faq p { margin-top: 10px; color: var(--soft); font-size: 15px; }
+
+    .final { text-align: center; }
+    .final .sub { margin: 0 auto; }
+    .final .btn { margin-top: 28px; }
+
+    footer { padding: 32px 0 calc(32px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; }
+    footer a:hover { color: var(--orange); }
+
+    /* barra fixa no celular */
+    .sticky-cta { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 60; display: none; }
+    .sticky-cta .btn { width: 100%; }
+    @media (max-width: 759px) { .sticky-cta.show { display: block; } body { padding-bottom: 80px; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="logo-sintonia-144.webp" alt="" width="28" height="28" />Sintonia Solutions</a>
+      <span class="onair" id="onair"><i></i><span id="onairTxt">QUARTA · 20H</span></span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <span class="kicker">aulão gratuito · ao vivo</span>
+          <h1>Toda quarta, 20h,<br /><em>tráfego pago na prática.</em></h1>
+          <p class="lead">Uma hora ao vivo comigo, Paulo Cesar, com <strong>conta de anúncio real na tela</strong>: o que funciona, o que está queimando verba e o que fazer na segunda-feira. Sem slide bonito, sem fórmula mágica.</p>
+          <div class="hero-cta">
+            <a class="btn wa-cta" href="#" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg>
+              Quero o link no WhatsApp
+            </a>
+            <p class="note">É gratuito. O link chega no seu WhatsApp antes de começar.</p>
+          </div>
+        </div>
+
+        <aside class="radio" id="radio" aria-label="Próximo aulão">
+          <div class="radio-head"><span>sintonia fm · próximo aulão</span><span>100.0 MHz</span></div>
+          <p class="freq">tema desta quarta</p>
+          <p class="tema" id="tema"></p>
+          <p class="when" id="when"></p>
+          <div class="count" id="count" aria-live="off">
+            <div><b id="cD">0</b><span>dias</span></div>
+            <div><b id="cH">00</b><span>horas</span></div>
+            <div><b id="cM">00</b><span>min</span></div>
+            <div><b id="cS">00</b><span>seg</span></div>
+          </div>
+          <div class="live-now">● AO VIVO AGORA · PEDE O LINK</div>
+          <div class="dial" aria-hidden="true"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap">
+        <span class="kicker">o que rola no aulão</span>
+        <h2>Uma hora. <em>Conta real na tela.</em></h2>
+        <p class="sub">O mesmo método que eu uso com cliente e com aluno, aberto pra quem quiser ver funcionando.</p>
+        <div class="cards">
+          <div class="card"><span class="n">01</span><h3>Campanha de verdade</h3><p>Abro o Gerenciador de Anúncios e mostro a estrutura funcionando: público, criativo, orçamento e o que olhar nos números.</p></div>
+          <div class="card"><span class="n">02</span><h3>Tira-dúvidas ao vivo</h3><p>Traz a sua dúvida. Eu respondo no chat, com o seu caso na cabeça, sem enrolação.</p></div>
+          <div class="card"><span class="n">03</span><h3>Um passo pra fazer depois</h3><p>Você sai com uma ação concreta pra aplicar na sua conta na mesma semana.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap">
+        <span class="kicker">pra quem é</span>
+        <h2>Serve pra você <em>se…</em></h2>
+        <ul class="who">
+          <li>Você tem um negócio e quer anunciar no Instagram e no Facebook sem queimar dinheiro.</li>
+          <li>Você já anuncia, mas não sabe se o retorno vale o que está pagando.</li>
+          <li>Você quer aprender a rodar a sua própria conta, em vez de depender de alguém.</li>
+        </ul>
+        <div class="strip">
+          <figure><img src="briefing/aula-ana.webp" alt="Aula ao vivo com a aluna Ana Flávia" loading="lazy" decoding="async" /><figcaption>e-commerce</figcaption></figure>
+          <figure><img src="briefing/aula-guilherme.webp" alt="Aula ao vivo com o aluno Guilherme" loading="lazy" decoding="async" /><figcaption>adestrador</figcaption></figure>
+          <figure><img src="briefing/aula-renata.webp" alt="Aula ao vivo com a aluna Renata" loading="lazy" decoding="async" /><figcaption>imobiliária</figcaption></figure>
+          <figure><img src="briefing/aula-tom.webp" alt="Aula ao vivo com o aluno Tom" loading="lazy" decoding="async" /><figcaption>fisioterapia</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap about">
+        <img src="briefing/paulo-estudio.webp" alt="Paulo Cesar em estúdio" width="300" height="300" loading="lazy" decoding="async" />
+        <div>
+          <span class="kicker">quem dá o aulão</span>
+          <h2>Paulo Cesar</h2>
+          <p>Gestor de tráfego, cientista de dados e desenvolvedor front-end. <strong>8 anos no marketing digital</strong> e mais de <strong>R$ 100 mil/mês em mídia gerenciada</strong> em contas de porcelanato, delivery, turismo, clínica e e-commerce.</p>
+          <p>Dou aula individual e mentoria partindo sempre da conta real do aluno. O aulão é a versão aberta disso.</p>
+          <a class="more" href="/">conhecer a Sintonia Solutions →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap">
+        <span class="kicker">dúvidas</span>
+        <h2>Antes de <em>pedir o link.</em></h2>
+        <div class="faq">
+          <details><summary>É gratuito mesmo?</summary><p>Sim. Você pede o link no WhatsApp e entra. Sem cartão, sem cadastro em plataforma.</p></details>
+          <details><summary>Preciso saber alguma coisa antes?</summary><p>Não. O aulão serve pra quem nunca anunciou e pra quem já anuncia e quer entender melhor os números.</p></details>
+          <details><summary>Que horas é?</summary><p>Toda quarta, às 20h no horário de Brasília. Dura em torno de uma hora, com tira-dúvidas no final.</p></details>
+          <details><summary>Vou receber mensagem de venda?</summary><p>O WhatsApp é pra te mandar o link e o lembrete. No aulão eu falo das mentorias e da gestão pra quem quiser saber, sem pressão.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="block final">
+      <div class="wrap">
+        <span class="kicker">sintonize</span>
+        <h2>Te vejo na <em>quarta, 20h.</em></h2>
+        <p class="sub" id="finalWhen">Pede o link e eu te mando no WhatsApp.</p>
+        <a class="btn wa-cta" href="#" target="_blank" rel="noopener">Quero o link no WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="sticky-cta" id="stickyCta"><a class="btn wa-cta" href="#" target="_blank" rel="noopener">Quero o link do aulão</a></div>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Sintonia Solutions · Paulo Cesar</span>
+      <span><a href="/">site principal</a> · <a href="https://www.instagram.com/trafego.paulocesar/" target="_blank" rel="noopener">@trafego.paulocesar</a></span>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    'use strict';
+
+    // ============================================================
+    // CONFIGURAÇÃO DO AULÃO — troque aqui toda semana
+    // ============================================================
+    var AULAO = {
+      tema: 'Meta Ads na prática: anúncio que leva cliente direto pro WhatsApp',
+      hora: 20,          // horário de Brasília
+      duracaoMin: 90,    // até quando a página mostra "ao vivo agora"
+      pular: []          // quartas sem aulão, ex.: ['2026-12-23', '2026-12-30']
+    };
+    var WA = 'https://wa.me/5519987358774?text=';
+
+    function $(id) { return document.getElementById(id); }
+    var BRT = -3 * 3600000; // Brasília sem horário de verão
+    var meses = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+    // próxima quarta às AULAO.hora (em Brasília); se estiver ao vivo, a de hoje
+    function proximo(now) {
+      var b = new Date(now + BRT); // "relógio de Brasília" lido com getUTC*
+      var d = new Date(Date.UTC(b.getUTCFullYear(), b.getUTCMonth(), b.getUTCDate()));
+      for (var i = 0; i < 60; i++) {
+        if (d.getUTCDay() === 3) {
+          var ini = d.getTime() + AULAO.hora * 3600000 - BRT;
+          var fim = ini + AULAO.duracaoMin * 60000;
+          var key = d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate());
+          if (now < fim && AULAO.pular.indexOf(key) < 0) return { ini: ini, fim: fim, dia: d };
+        }
+        d = new Date(d.getTime() + 86400000);
+      }
+      return null;
+    }
+
+    $('tema').textContent = AULAO.tema;
+    $('year').textContent = new Date().getFullYear();
+
+    var alvo = proximo(Date.now());
+    var dataTxt = alvo ? alvo.dia.getUTCDate() + ' de ' + meses[alvo.dia.getUTCMonth()] : '';
+    if (alvo) {
+      $('when').innerHTML = 'Quarta, <b>' + dataTxt + '</b> · <b>' + AULAO.hora + 'h</b> (Brasília)';
+      $('finalWhen').textContent = 'Próximo aulão: quarta, ' + dataTxt + ', às ' + AULAO.hora + 'h. Pede o link e eu te mando no WhatsApp.';
+    }
+
+    // link do WhatsApp com a frase de origem ("Vim do aulão")
+    var msg = 'Vim do aulão! Quero o link do aulão de quarta' + (alvo ? ' (' + dataTxt + ')' : '') + '.';
+    Array.prototype.forEach.call(document.querySelectorAll('.wa-cta'), function (a) {
+      a.href = WA + encodeURIComponent(msg);
+      a.addEventListener('click', function () {
+        if (typeof window.fbq === 'function') { try { window.fbq('track', 'Lead', { content_name: 'aulao' }); } catch (e) {} }
+      });
+    });
+
+    // contagem regressiva
+    var radio = $('radio'), onair = $('onair'), onairTxt = $('onairTxt');
+    function tick() {
+      var now = Date.now();
+      if (alvo && now >= alvo.fim) alvo = proximo(now);
+      if (!alvo) return;
+      var live = now >= alvo.ini;
+      radio.classList.toggle('is-live', live);
+      onair.classList.toggle('live', live);
+      onairTxt.textContent = live ? 'AO VIVO AGORA' : 'QUARTA · ' + AULAO.hora + 'H';
+      if (live) return;
+      var s = Math.max(0, Math.floor((alvo.ini - now) / 1000));
+      $('cD').textContent = Math.floor(s / 86400);
+      $('cH').textContent = pad(Math.floor(s % 86400 / 3600));
+      $('cM').textContent = pad(Math.floor(s % 3600 / 60));
+      $('cS').textContent = pad(s % 60);
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    // botão fixo no celular depois do primeiro botão sair da tela
+    var sticky = $('stickyCta'), first = document.querySelector('.hero .wa-cta');
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { sticky.classList.toggle('show', !en[0].isIntersecting && en[0].boundingClientRect.top < 0); }).observe(first);
+    }
+  })();
+  </script>
+</body>
+</html>
